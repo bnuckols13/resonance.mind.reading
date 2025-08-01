@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mind Reading vs. Resonance - Therapy Companion</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            color: #2c3e50;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 32px rgba(31, 38, 135, 0.15);
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+
+        .header h1 {
+            color: #2c3e50;
+            font-size: 2.2em;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .header p {
+            color: #5a6c7d;
+            font-size: 1.1em;
+        }
+
+        .progress-bar {
+            background: rgba(255, 255, 255, 0.3);
+            height: 8px;
+            border-radius: 20px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            height: 100%;
+            border-radius: 20px;
+            transition: width 0.5s ease;
+            width: 0%;
+        }
+
+        .phase-container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 32px rgba(31, 38, 135, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            display: none;
+        }
+
+        .phase-container.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .phase-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #667eea;
+        }
+
+        .phase-title {
+            font-size: 1.6em;
+            color: #2c3e50;
+            font-weight: 600;
+        }
+
+        .phase-timer {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 25px;
+            font-weight: 600;
+            min-width: 80px;
+            text-align: center;
+        }
+
+        .content-section {
+            margin-bottom: 25px;
+        }
+
+        .content-section h3 {
+            color: #34495e;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        .content-section p {
+            margin-bottom: 15px;
+            color: #5a6c7d;
+        }
+
+        .interactive-element {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        .grounding-exercise {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: #1a252f;
+            text-shadow: 0 1px 3px rgba(255, 255, 255, 0.8);
+        }
+
+        .grounding-exercise h3 {
+            color: #1a252f;
+            font-weight: 700;
+            text-shadow: 0 1px 3px rgba(255, 255, 255, 0.9);
+        }
+
+        .grounding-exercise p {
+            color: #2c3e50;
+            font-weight: 500;
+            text-shadow: 0 1px 2px rgba(255, 255, 255, 0.7);
+        }
+
+        .reflection-box {
+            background: rgba(103, 126, 234, 0.1);
+            border: 2px solid #667eea;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 15px 0;
+        }
+
+        .reflection-box textarea {
+            width: 100%;
+            min-height: 100px;
+            border: none;
+            background: transparent;
+            resize: vertical;
+            font-family: inherit;
+            font-size: 1em;
+            color: #2c3e50;
+            outline: none;
+        }
+
+        .reflection-box textarea::placeholder {
+            color: #7f8c8d;
+            opacity: 0.8;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .category-card {
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 15px;
+            padding: 20px;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .category-card:hover {
+            border-color: #667eea;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(103, 126, 234, 0.2);
+        }
+
+        .category-card.selected {
+            border-color: #667eea;
+            background: rgba(103, 126, 234, 0.1);
+        }
+
+        .category-icon {
+            font-size: 1.5em;
+            margin-bottom: 10px;
+        }
+
+        .step-container {
+            background: rgba(103, 126, 234, 0.05);
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 0 15px 15px 0;
+        }
+
+        .step-number {
+            background: #667eea;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-weight: 600;
+        }
+
+        .scenario-selector {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .scenario-card {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            border-radius: 15px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            border: 2px solid transparent;
+        }
+
+        .scenario-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            border-color: #fc8f6f;
+        }
+
+        .scenario-card.selected {
+            border-color: #fc8f6f;
+            transform: translateY(-3px);
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(103, 126, 234, 0.2);
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(103, 126, 234, 0.3);
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .timer-controls {
+            display: flex;
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .timer-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .timer-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .commitment-input {
+            background: rgba(255, 255, 255, 0.9);
+            border: 2px solid #667eea;
+            border-radius: 15px;
+            padding: 15px;
+            width: 100%;
+            font-size: 1em;
+            color: #2c3e50;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .commitment-input:focus {
+            border-color: #764ba2;
+            box-shadow: 0 0 15px rgba(103, 126, 234, 0.2);
+        }
+
+        .insights-summary {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            border-radius: 20px;
+            padding: 25px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .floating-notes {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+
+        .notes-toggle {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2em;
+            box-shadow: 0 5px 20px rgba(103, 126, 234, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .notes-toggle:hover {
+            transform: scale(1.1);
+        }
+
+        .notes-panel {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 350px;
+            height: 100vh;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 20px;
+            box-shadow: -5px 0 20px rgba(0,0,0,0.1);
+            transition: right 0.3s ease;
+            overflow-y: auto;
+        }
+
+        .notes-panel.open {
+            right: 0;
+        }
+
+        .close-notes {
+            background: none;
+            border: none;
+            font-size: 1.5em;
+            cursor: pointer;
+            float: right;
+            color: #2c3e50;
+        }
+
+        .motivation-quote {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+            font-style: italic;
+            color: #2c3e50;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .category-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .notes-panel {
+                width: 100%;
+                right: -100%;
+            }
+            
+            .floating-notes {
+                bottom: 10px;
+                right: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Mind Reading vs. Resonance</h1>
+            <p>Building Authentic Connection - Interactive Therapy Companion</p>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <p><strong>Recovery Support Group Session</strong> - Adult Eating Disorder Recovery</p>
+        </div>
+
+        <!-- Phase 1: Grounding Activity -->
+        <div class="phase-container active" id="phase1">
+            <div class="phase-header">
+                <h2 class="phase-title">Phase 1: Grounding Activity - "Tuning In vs. Tuning Out"</h2>
+                <div class="phase-timer" id="timer1">7:00</div>
+            </div>
+
+            <div class="interactive-element grounding-exercise">
+                <h3>🎵 Two Radio Frequencies Exercise</h3>
+                <p>We're going to explore the difference between tuning into our actual present-moment experience versus tuning into the stories our minds create. Think of yourself as having two different radio frequencies available to you.</p>
+                
+                <div class="timer-controls">
+                    <button class="timer-btn" onclick="startGroundingTimer('frequency1', 120)">Start Frequency 1 (2 min)</button>
+                    <button class="timer-btn" onclick="startGroundingTimer('frequency2', 120)">Start Frequency 2 (2 min)</button>
+                    <button class="timer-btn" onclick="pauseTimer()">Pause</button>
+                </div>
+            </div>
+
+            <div class="content-section">
+                <h3>Instructions:</h3>
+                <div class="step-container">
+                    <span class="step-number">1</span>
+                    <strong>Find your physical presence</strong> - feet on floor, body in chair, breath moving naturally
+                </div>
+                <div class="step-container">
+                    <span class="step-number">2</span>
+                    <strong>Tune into Frequency 1: Your Internal Story Station</strong> - Notice what your mind is saying about being here today, about others in the group, about yourself. Just observe these mental narratives for 2 minutes.
+                </div>
+                <div class="step-container">
+                    <span class="step-number">3</span>
+                    <strong>Switch to Frequency 2: Your Present Moment Station</strong> - Notice actual sensations, sounds, energy in the room. What do you actually perceive through your senses right now? 2 minutes.
+                </div>
+                <div class="step-container">
+                    <span class="step-number">4</span>
+                    <strong>Notice the difference</strong> - Which frequency feels more connected to reality? Which one creates more anxiety or calm?
+                </div>
+            </div>
+
+            <div class="reflection-box">
+                <h3>Reflection Notes:</h3>
+                <textarea placeholder="What did you notice about the difference between your Internal Story Station and Present Moment Station? Which felt more connected to reality?"></textarea>
+            </div>
+
+            <div class="navigation">
+                <div></div>
+                <button class="btn" onclick="nextPhase()">Continue to Check-In →</button>
+            </div>
+        </div>
+
+        <!-- Phase 2: Check-In -->
+        <div class="phase-container" id="phase2">
+            <div class="phase-header">
+                <h2 class="phase-title">Phase 2: Multi-Category Check-In</h2>
+                <div class="phase-timer" id="timer2">15:00</div>
+            </div>
+
+            <div class="content-section">
+                <p><strong>Choose one prompt from any category that speaks to you. Share as much or as little as feels right.</strong></p>
+            </div>
+
+            <div class="category-grid">
+                <div class="category-card" onclick="selectCategory(this, 'mental')">
+                    <div class="category-icon">🧠</div>
+                    <h3>Mental Weather</h3>
+                    <ul>
+                        <li>What kind of mental chatter has been loudest lately?</li>
+                        <li>Where are you getting caught in assumptions about others?</li>
+                        <li>What stories is your ED voice telling you about other people?</li>
+                        <li>How's your capacity for staying curious vs. jumping to conclusions?</li>
+                    </ul>
+                </div>
+
+                <div class="category-card" onclick="selectCategory(this, 'connection')">
+                    <div class="category-icon">💗</div>
+                    <h3>Connection & Isolation</h3>
+                    <ul>
+                        <li>Where are you feeling most connected to others right now?</li>
+                        <li>What's making it hard to reach out or let others in?</li>
+                        <li>How are you experiencing the balance between solitude and loneliness?</li>
+                        <li>What kind of support feels most needed today?</li>
+                    </ul>
+                </div>
+
+                <div class="category-card" onclick="selectCategory(this, 'recovery')">
+                    <div class="category-icon">🌱</div>
+                    <h3>Recovery Patterns</h3>
+                    <ul>
+                        <li>What recovery skills are you actually using vs. just thinking about?</li>
+                        <li>Where are you being gentle with yourself vs. harsh?</li>
+                        <li>How are you navigating social situations around food/body lately?</li>
+                        <li>What feels most challenging in your recovery right now?</li>
+                    </ul>
+                </div>
+
+                <div class="category-card" onclick="selectCategory(this, 'hopes')">
+                    <div class="category-icon">🎯</div>
+                    <h3>Hopes for Today</h3>
+                    <ul>
+                        <li>What do you want to take away from our time together?</li>
+                        <li>How do you want to feel when you leave here?</li>
+                        <li>What kind of connection or support would be most helpful?</li>
+                        <li>What are you curious to explore with this group?</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="reflection-box">
+                <h3>Your Check-In Response:</h3>
+                <textarea placeholder="Choose a prompt that resonates with you and reflect here..."></textarea>
+            </div>
+
+            <div class="navigation">
+                <button class="btn btn-secondary" onclick="previousPhase()">← Back to Grounding</button>
+                <button class="btn" onclick="nextPhase()">Continue to Learning →</button>
+            </div>
+        </div>
+
+        <!-- Phase 3: Learning Phase -->
+        <div class="phase-container" id="phase3">
+            <div class="phase-header">
+                <h2 class="phase-title">Phase 3: Mind Reading vs. Resonance - The Skill Breakdown</h2>
+                <div class="phase-timer" id="timer3">20:00</div>
+            </div>
+
+            <div class="interactive-element">
+                <h3>🎯 The "What" Skill: Recognizing the Difference</h3>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 15px;">
+                    <div>
+                        <h4>Mind Reading ❌</h4>
+                        <ul>
+                            <li>Making assumptions about others' thoughts/feelings without checking</li>
+                            <li>Usually projects our own fears/shame onto others</li>
+                            <li>Creates disconnection and confirms our worst fears</li>
+                            <li>Keeps us isolated in our own mental prison</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4>Resonance ✅</h4>
+                        <ul>
+                            <li>Actually attuning to what's present between us</li>
+                            <li>Staying curious rather than assuming</li>
+                            <li>Feeling into shared humanity and connection</li>
+                            <li>Creates safety for authentic relationship</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-section">
+                <h3>🔍 The Mind Reading Inventory</h3>
+                <p>Think about a recent situation where you found yourself 'mind reading' about someone else.</p>
+                
+                <div class="reflection-box">
+                    <h4>Individual Reflection:</h4>
+                    <p><strong>"I assumed they were thinking..."</strong></p>
+                    <textarea placeholder="Complete this sentence..."></textarea>
+                    <p><strong>"The story I told myself was..."</strong></p>
+                    <textarea placeholder="What narrative did you create?"></textarea>
+                    <p><strong>"This made me feel..."</strong></p>
+                    <textarea placeholder="What emotions came up?"></textarea>
+                    <p><strong>"So I responded by..."</strong></p>
+                    <textarea placeholder="How did you react? (withdrew, got defensive, avoided, etc.)"></textarea>
+                </div>
+            </div>
+
+            <div class="content-section">
+                <h3>🛠️ The "How" Skill: 4-Step Practice for Authentic Connection</h3>
+                
+                <div class="step-container">
+                    <span class="step-number">1</span>
+                    <div>
+                        <h4>Pause the Psychic Hotline</h4>
+                        <p><em>"Catch yourself in the act of assumption"</em></p>
+                        <p><strong>What This Sounds Like:</strong> "Wait, I'm doing it again - I'm deciding what they think without checking"</p>
+                    </div>
+                </div>
+
+                <div class="step-container">
+                    <span class="step-number">2</span>
+                    <div>
+                        <h4>Get Curious Instead of Certain</h4>
+                        <p><em>"Replace assumption with wonder"</em></p>
+                        <p><strong>What This Sounds Like:</strong> "I wonder what's actually happening for them..."</p>
+                    </div>
+                </div>
+
+                <div class="step-container">
+                    <span class="step-number">3</span>
+                    <div>
+                        <h4>Tune Into Shared Humanity</h4>
+                        <p><em>"Remember we're all struggling and doing our best"</em></p>
+                        <p><strong>What This Sounds Like:</strong> "What would it feel like if we're both struggling?"</p>
+                    </div>
+                </div>
+
+                <div class="step-container">
+                    <span class="step-number">4</span>
+                    <div>
+                        <h4>Take Connection Risks</h4>
+                        <p><em>"Choose vulnerable authenticity over protective assumption"</em></p>
+                        <p><strong>What This Sounds Like:</strong> "I'm having the thought that... is that true for you?"</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="motivation-quote">
+                <p>"This is hard work. Our brains are wired to make quick judgments. In ED recovery, we're often hypervigilant about others' reactions. Learning resonance is like building a new muscle - it takes practice and self-compassion."</p>
+            </div>
+
+            <div class="navigation">
+                <button class="btn btn-secondary" onclick="previousPhase()">← Back to Check-In</button>
+                <button class="btn" onclick="nextPhase()">Continue to Practice →</button>
+            </div>
+        </div>
+
+        <!-- Phase 4: Application & Inquiry -->
+        <div class="phase-container" id="phase4">
+            <div class="phase-header">
+                <h2 class="phase-title">Phase 4: Scenario Practice - "From Mind Reading to Resonance"</h2>
+                <div class="phase-timer" id="timer4">25:00</div>
+            </div>
+
+            <div class="content-section">
+                <p><strong>Choose a scenario that resonates with your current life. We'll work through it together using our 4-step process.</strong></p>
+            </div>
+
+            <div class="scenario-selector">
+                <div class="scenario-card" onclick="selectScenario(this, 'food')">
+                    <div style="font-size: 2em; margin-bottom: 10px;">🍽️</div>
+                    <h4>Food/Social Eating</h4>
+                    <p>Family dinners, eating out, potlucks, lunch comments</p>
+                </div>
+
+                <div class="scenario-card" onclick="selectScenario(this, 'body')">
+                    <div style="font-size: 2em; margin-bottom: 10px;">💪</div>
+                    <h4>Body/Appearance</h4>
+                    <p>Getting dressed, compliments, medical visits, shopping</p>
+                </div>
+
+                <div class="scenario-card" onclick="selectScenario(this, 'relationship')">
+                    <div style="font-size: 2em; margin-bottom: 10px;">❤️</div>
+                    <h4>Relationships/Support</h4>
+                    <p>Friend dynamics, partner support, family comments</p>
+                </div>
+
+                <div class="scenario-card" onclick="selectScenario(this, 'daily')">
+                    <div style="font-size: 2em; margin-bottom: 10px;">🏠</div>
+                    <h4>Daily Life/Work</h4>
+                    <p>Coworkers, social media, canceling plans</p>
+                </div>
+            </div>
+
+            <div id="scenarioDetails" style="display: none;">
+                <div class="interactive-element">
+                    <h3 id="scenarioTitle">Selected Scenario</h3>
+                    <div id="scenarioContent"></div>
+                </div>
+
+                <div class="content-section">
+                    <h3>🔄 Group Inquiry Process:</h3>
+                    
+                    <div class="reflection-box">
+                        <h4>1. What's the mind reading story here?</h4>
+                        <textarea placeholder="What assumptions are being made in this scenario?"></textarea>
+                    </div>
+
+                    <div class="reflection-box">
+                        <h4>2. What are the actual facts vs. the story?</h4>
+                        <textarea placeholder="Separate reality from assumption..."></textarea>
+                    </div>
+
+                    <div class="reflection-box">
+                        <h4>3. How could we apply the 4-step process?</h4>
+                        <textarea placeholder="Walk through: Pause, Get Curious, Shared Humanity, Take Connection Risks..."></textarea>
+                    </div>
+
+                    <div class="reflection-box">
+                        <h4>4. What would resonance look like here?</h4>
+                        <textarea placeholder="What would authentic connection feel like in this situation?"></textarea>
+                    </div>
+
+                    <div class="reflection-box">
+                        <h4>5. What's one small step toward connection?</h4>
+                        <textarea placeholder="What's one practical action you could take?"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <div class="navigation">
+                <button class="btn btn-secondary" onclick="previousPhase()">← Back to Learning</button>
+                <button class="btn" onclick="nextPhase()">Continue to Check-Out →</button>
+            </div>
+        </div>
+
+        <!-- Phase 5: Check-Out -->
+        <div class="phase-container" id="phase5">
+            <div class="phase-header">
+                <h2 class="phase-title">Phase 5: Integration & Connection Ritual</h2>
+                <div class="phase-timer" id="timer5">13:00</div>
+            </div>
+
+            <div class="content-section">
+                <h3>🌟 Personal Integration</h3>
+                <div class="reflection-box">
+                    <h4>What's one insight you're taking from today?</h4>
+                    <textarea placeholder="Reflect on your key takeaway..."></textarea>
+                </div>
+
+                <div class="reflection-box">
+                    <h4>Where will you practice choosing resonance over mind reading?</h4>
+                    <textarea placeholder="Think of specific situations where you can apply this..."></textarea>
+                </div>
+
+                <div class="reflection-box">
+                    <h4>What feels most supportive about this skill for your recovery?</h4>
+                    <textarea placeholder="How does resonance support your healing journey?"></textarea>
+                </div>
+            </div>
+
+            <div class="content-section">
+                <h3>🤝 Commitment Circle</h3>
+                <p>Complete one of these sentences:</p>
+                <div class="reflection-box">
+                    <select class="commitment-input" style="margin-bottom: 10px;">
+                        <option value="">Choose your commitment style...</option>
+                        <option value="practice">This week I commit to practicing resonance by...</option>
+                        <option value="catch">One way I'll catch myself mind reading is...</option>
+                        <option value="connect">I'll support my recovery by connecting through...</option>
+                    </select>
+                    <textarea class="commitment-input" placeholder="Complete your chosen sentence..."></textarea>
+                </div>
+            </div>
+
+            <div class="content-section">
+                <h3>🌈 Closing Visualization</h3>
+                <div class="interactive-element">
+                    <p><em>"Picture yourself this week in a moment when you might typically mind read. See yourself pausing, getting curious, and choosing connection instead. Feel what it's like to trust that others are doing their best too, just like you are. You're not alone in this recovery journey - we're all learning to connect authentically."</em></p>
+                    
+                    <div class="reflection-box">
+                        <h4>Closing Word:</h4>
+                        <input type="text" class="commitment-input" placeholder="One word describing how you feel leaving here today..." style="text-align: center; font-size: 1.2em; font-weight: 600;">
+                    </div>
+                </div>
+            </div>
+
+            <div class="insights-summary">
+                <h3>🎉 Session Complete!</h3>
+                <p>You've completed your journey from Mind Reading to Resonance. Remember: authentic connection is a practice, not a perfection. Be gentle with yourself as you continue to build this new muscle of resonance in your recovery.</p>
+            </div>
+
+            <div class="navigation">
+                <button class="btn btn-secondary" onclick="previousPhase()">← Back to Practice</button>
+                <button class="btn" onclick="restartSession()">🔄 Start New Session</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Notes -->
+    <div class="floating-notes">
+        <button class="notes-toggle" onclick="toggleNotes()">📝</button>
+    </div>
+
+    <!-- Notes Panel -->
+    <div class="notes-panel" id="notesPanel">
+        <button class="close-notes" onclick="toggleNotes()">×</button>
+        <h3>Personal Notes & Insights</h3>
+        <textarea id="personalNotes" style="width: 100%; height: 200px; margin: 10px 0; padding: 10px; border: 1px solid #ddd; border-radius: 8px;" placeholder="Keep track of your insights, commitments, and reflections throughout the session..."></textarea>
+        <button class="btn" onclick="saveNotes()">Save Notes</button>
+        <hr style="margin: 20px 0;">
+        <h4>Quick Actions:</h4>
+        <button class="btn btn-secondary" onclick="exportNotes()" style="width: 100%; margin: 5px 0;">Export Notes</button>
+        <button class="btn btn-secondary" onclick="clearNotes()" style="width: 100%; margin: 5px 0;">Clear Notes</button>
+    </div>
+
+    <script>
+        let currentPhase = 1;
+        let timers = {};
+        let timerIntervals = {};
+        
+        const phaseTimers = {
+            1: 7 * 60, // 7 minutes
+            2: 15 * 60, // 15 minutes
+            3: 20 * 60, // 20 minutes
+            4: 25 * 60, // 25 minutes
+            5: 13 * 60  // 13 minutes
+        };
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            updateProgress();
+            initializeTimers();
+            loadNotes();
+        });
+
+        function initializeTimers() {
+            for (let i = 1; i <= 5; i++) {
+                timers[i] = phaseTimers[i];
+                updateTimerDisplay(i);
+            }
+        }
+
+        function updateTimerDisplay(phase) {
+            const minutes = Math.floor(timers[phase] / 60);
+            const seconds = timers[phase] % 60;
+            const timerElement = document.getElementById(`timer${phase}`);
+            if (timerElement) {
+                timerElement.textContent = `${minutes}:${seconds.toString().padStart(2, '0')}`;
+            }
+        }
+
+        function startGroundingTimer(frequency, duration) {
+            // Stop any existing timer
+            if (timerIntervals.grounding) {
+                clearInterval(timerIntervals.grounding);
+            }
+            
+            let timeLeft = duration;
+            const frequencyName = frequency === 'frequency1' ? 'Internal Story Station' : 'Present Moment Station';
+            
+            // Update timer display to show current frequency
+            document.getElementById('timer1').textContent = `${frequencyName}: ${Math.floor(timeLeft / 60)}:${(timeLeft % 60).toString().padStart(2, '0')}`;
+            
+            timerIntervals.grounding = setInterval(() => {
+                timeLeft--;
+                const minutes = Math.floor(timeLeft / 60);
+                const seconds = timeLeft % 60;
+                document.getElementById('timer1').textContent = `${frequencyName}: ${minutes}:${seconds.toString().padStart(2, '0')}`;
+                
+                if (timeLeft <= 0) {
+                    clearInterval(timerIntervals.grounding);
+                    alert(`${frequencyName} complete! Time to reflect on what you noticed.`);
+                    document.getElementById('timer1').textContent = '7:00';
+                }
+            }, 1000);
+        }
+
+        function pauseTimer() {
+            if (timerIntervals.grounding) {
+                clearInterval(timerIntervals.grounding);
+                timerIntervals.grounding = null;
+            }
+        }
+
+        function nextPhase() {
+            if (currentPhase < 5) {
+                document.getElementById(`phase${currentPhase}`).classList.remove('active');
+                currentPhase++;
+                document.getElementById(`phase${currentPhase}`).classList.add('active');
+                updateProgress();
+                
+                // Start timer for new phase
+                startPhaseTimer(currentPhase);
+            }
+        }
+
+        function previousPhase() {
+            if (currentPhase > 1) {
+                document.getElementById(`phase${currentPhase}`).classList.remove('active');
+                currentPhase--;
+                document.getElementById(`phase${currentPhase}`).classList.add('active');
+                updateProgress();
+            }
+        }
+
+        function updateProgress() {
+            const progress = (currentPhase / 5) * 100;
+            document.getElementById('progressFill').style.width = `${progress}%`;
+        }
+
+        function startPhaseTimer(phase) {
+            if (timerIntervals[phase]) {
+                clearInterval(timerIntervals[phase]);
+            }
+            
+            timerIntervals[phase] = setInterval(() => {
+                timers[phase]--;
+                updateTimerDisplay(phase);
+                
+                if (timers[phase] <= 0) {
+                    clearInterval(timerIntervals[phase]);
+                    // Optional: show notification when time is up
+                }
+            }, 1000);
+        }
+
+        function selectCategory(element, category) {
+            // Remove previous selections
+            document.querySelectorAll('.category-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            
+            // Add selection to clicked card
+            element.classList.add('selected');
+        }
+
+        function selectScenario(element, scenario) {
+            // Remove previous selections
+            document.querySelectorAll('.scenario-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            
+            // Add selection to clicked card
+            element.classList.add('selected');
+            
+            // Show scenario details
+            showScenarioDetails(scenario);
+        }
+
+        function showScenarioDetails(scenario) {
+            const scenarios = {
+                food: {
+                    title: "🍽️ Food/Social Eating Situations",
+                    content: `
+                        <ul>
+                            <li>Family dinner where everyone's watching what you eat</li>
+                            <li>Going out to eat with friends who don't know about your recovery</li>
+                            <li>Potluck where you brought something "safe" and worry people judge it</li>
+                            <li>Colleague commenting on your lunch choices</li>
+                        </ul>
+                    `
+                },
+                body: {
+                    title: "💪 Body/Appearance Interactions",
+                    content: `
+                        <ul>
+                            <li>Getting dressed for an event and feeling self-conscious</li>
+                            <li>Someone giving you a compliment about your appearance</li>
+                            <li>Medical appointments where weight/body comes up</li>
+                            <li>Shopping for clothes with others</li>
+                        </ul>
+                    `
+                },
+                relationship: {
+                    title: "❤️ Relationship/Support Dynamics",
+                    content: `
+                        <ul>
+                            <li>Friend seems distant and you assume it's about your recovery struggles</li>
+                            <li>Partner trying to be supportive but it feels awkward</li>
+                            <li>Family member making comments about your eating/therapy</li>
+                            <li>Wanting to share recovery wins but fearing others' reactions</li>
+                        </ul>
+                    `
+                },
+                daily: {
+                    title: "🏠 Daily Life/Work Situations",
+                    content: `
+                        <ul>
+                            <li>Coworkers going to lunch without inviting you</li>
+                            <li>Social media posts that trigger comparison thoughts</li>
+                            <li>Canceling plans because of ED struggles and assuming others are frustrated</li>
+                            <li>Feeling like you're "too much" for others to handle</li>
+                        </ul>
+                    `
+                }
+            };
+            
+            const details = document.getElementById('scenarioDetails');
+            const title = document.getElementById('scenarioTitle');
+            const content = document.getElementById('scenarioContent');
+            
+            title.textContent = scenarios[scenario].title;
+            content.innerHTML = scenarios[scenario].content;
+            details.style.display = 'block';
+        }
+
+        function toggleNotes() {
+            const panel = document.getElementById('notesPanel');
+            panel.classList.toggle('open');
+        }
+
+        function saveNotes() {
+            const notes = document.getElementById('personalNotes').value;
+            localStorage.setItem('therapyAppNotes', notes);
+            alert('Notes saved!');
+        }
+
+        function loadNotes() {
+            const savedNotes = localStorage.getItem('therapyAppNotes');
+            if (savedNotes) {
+                document.getElementById('personalNotes').value = savedNotes;
+            }
+        }
+
+        function exportNotes() {
+            const notes = document.getElementById('personalNotes').value;
+            const blob = new Blob([notes], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'therapy_session_notes.txt';
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function clearNotes() {
+            if (confirm('Are you sure you want to clear all notes?')) {
+                document.getElementById('personalNotes').value = '';
+                localStorage.removeItem('therapyAppNotes');
+            }
+        }
+
+        function restartSession() {
+            if (confirm('Are you sure you want to start a new session? This will reset your progress.')) {
+                // Reset to phase 1
+                document.getElementById(`phase${currentPhase}`).classList.remove('active');
+                currentPhase = 1;
+                document.getElementById('phase1').classList.add('active');
+                
+                // Reset timers
+                initializeTimers();
+                Object.keys(timerIntervals).forEach(key => {
+                    if (timerIntervals[key]) {
+                        clearInterval(timerIntervals[key]);
+                    }
+                });
+                
+                // Reset selections
+                document.querySelectorAll('.category-card, .scenario-card').forEach(card => {
+                    card.classList.remove('selected');
+                });
+                
+                // Hide scenario details
+                document.getElementById('scenarioDetails').style.display = 'none';
+                
+                // Reset progress
+                updateProgress();
+                
+                // Clear form fields
+                document.querySelectorAll('textarea, input[type="text"]').forEach(field => {
+                    if (field.id !== 'personalNotes') {
+                        field.value = '';
+                    }
+                });
+            }
+        }
+
+        // Auto-save notes as user types
+        document.addEventListener('DOMContentLoaded', function() {
+            const notesTextarea = document.getElementById('personalNotes');
+            if (notesTextarea) {
+                notesTextarea.addEventListener('input', function() {
+                    // Auto-save after 2 seconds of no typing
+                    clearTimeout(this.saveTimeout);
+                    this.saveTimeout = setTimeout(() => {
+                        localStorage.setItem('therapyAppNotes', this.value);
+                    }, 2000);
+                });
+            }
+        });
+    </script>
+</body>
+</html>
